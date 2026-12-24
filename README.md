@@ -22,8 +22,6 @@ The analysis starts from data that has **already been spike sorted**: spike time
 | `08_OptionalAnalyses.ipynb` | Raster/firing rate, time-resolved PSD and ISI, autocorrelation — all off by default |
 | `spont_utils.py` | The calculation and plotting functions used by the notebooks |
 
-Stimulus names have been replaced with neutral labels (`Stimulus1` to `Stimulus6`).
-
 ## The analyses
 
 Recordings in darkness are labelled `prestim` (the long baseline recording) and `dark_1`, `dark_2`, ... (the shorter recordings that follow). Changes are measured relative to `prestim`.
@@ -35,7 +33,7 @@ Shows which frequencies dominate a cell's firing. A peak means the cell fires rh
 Summarizes how rhythmic a cell is as one number: the share of its spectral power that falls inside a chosen frequency band (3–5.5 Hz by default, relative to 0.5–30 Hz). The change from baseline (ΔOI) is tracked across recordings.
 
 ### Fundamental frequency
-Finds the frequency of each cell's strongest spectral peak. A cell counts as oscillatory if the peak is at least 3 standard errors above the mean power in the search range (criterion from Winkelman et al., 2019).
+Finds the frequency of each cell's strongest spectral peak. A cell counts as oscillatory if the peak is at least 3 standard errors above the mean power in the search range.
 
 ### Interspike intervals (ISI)
 Looks at the time between consecutive spikes, a second view of rhythm that does not rely on the spectrum. An ISI version of the oscillation index gives the fraction of intervals (up to 600 ms) that match the chosen frequency band.
@@ -158,7 +156,3 @@ An experiment object needs:
 4. Set `OI_FREQ_MIN` and `OI_FREQ_MAX` (in `00_ExperimentSetup.ipynb`) to a band around that peak, then re-run.
 
 Each numbered notebook after `00` starts with `%run ./00_ExperimentSetup.ipynb`, which re-runs setup and data extraction in that notebook's own kernel. They can be run independently and in any order after that, except `03_FanoFactorScatterplots.ipynb`, `04_CellCards.ipynb` and `05_SNR.ipynb`, which need the stimulus response data described below. Figures and result tables are saved in a `SpontActivity_Analysis` folder inside the experiment's analysis folder.
-
-## Reference
-
-Winkelman et al. (2019). Source of the criterion used to classify cells as oscillatory.
